@@ -16,7 +16,12 @@ export function extractDescription(body: string, maxLength = MAX_LENGTH): string
   let text = ''
   for (const node of Markdoc.parse(body).children) {
     if (node.type !== 'paragraph') continue
-    const paragraph = plainText(node).replace(/\s+/g, ' ').trim()
+    const paragraph = plainText(node)
+      .replace(/<ruby\b[^>]*>([\s\S]*?)<\/ruby\s*>/gi, (_, contents: string) => {
+        return contents.replace(/<(rt|rp|rtc)\b[^>]*>[\s\S]*?<\/\1\s*>|<\/?rb\b[^>]*>/gi, '')
+      })
+      .replace(/\s+/g, ' ')
+      .trim()
     if (!paragraph || paragraph.startsWith('<')) continue
     text += paragraph
     if (text.length >= maxLength) break
