@@ -14,6 +14,34 @@
     filter: invert(100%);
   }
 }
+/* 日本語組版 */
+:root {
+  text-autospace: normal;
+  text-spacing-trim: trim-start;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+/* simple.css が p, h1-h6 に overflow-wrap: break-word を直接指定しているため、継承では効かない */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: anywhere;
+}
+/* 等幅・日付・入力欄では和欧文間スペースを入れない */
+:where(pre, time, input, textarea) {
+  text-autospace: no-autospace;
+}
+:where(pre) {
+  text-spacing-trim: space-all;
+}
+:where(h1, h2, h3, h4, h5, h6) {
+  text-wrap: balance;
+}
+
 /* font sizes */
 h2 {
   font-size: 1.44rem;
@@ -79,7 +107,6 @@ header .search-form {
 .post .body {
   margin-top: 4rem;
   line-height: 2;
-  overflow-wrap: anywhere;
 }
 .post .body > div,
 .post .body > article > div {
